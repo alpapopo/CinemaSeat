@@ -1,0 +1,20 @@
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+ <PropertyGroup>
+   <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+   <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+   <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+   <LangVersion>7.3</LangVersion><OutputPath>bin\$(Configuration)\</OutputPath>
+   <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+   <ProjectGuid>{BBDC67F8-310B-4BEB-BDEB-F691A47104F0}</ProjectGuid><AssemblyName>Cinema.Core</AssemblyName><RootNamespace>Cinema.Core</RootNamespace>
+   <OutputType>Library</OutputType>
+   <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+ </PropertyGroup>
+ <ItemGroup>
+  <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="All"/>
+  <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Data"/><Reference Include="System.Xml"/>
+  <Compile Include="*.cs"/>
+  <EmbeddedResource Include="Schema.sql"/>
+ </ItemGroup>
+ <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

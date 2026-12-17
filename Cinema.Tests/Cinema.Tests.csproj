@@ -1,0 +1,20 @@
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+ <PropertyGroup>
+   <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+   <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+   <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+   <LangVersion>7.3</LangVersion><OutputPath>bin\$(Configuration)\</OutputPath>
+   <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+   <ProjectGuid>{BBDC67F8-310B-4BEB-BDEB-F691A47104F2}</ProjectGuid><AssemblyName>Cinema.Tests</AssemblyName><RootNamespace>Cinema.Tests</RootNamespace>
+   <OutputType>Library</OutputType>
+   <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+ <IsTestProject>true</IsTestProject></PropertyGroup>
+ <ItemGroup>
+  <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="All"/>
+  <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Data"/><Reference Include="System.Xml"/>
+  <Compile Include="*.cs"/>
+  <ProjectReference Include="..\Cinema.Core\Cinema.Core.csproj"><Project>{BBDC67F8-310B-4BEB-BDEB-F691A47104F0}</Project><Name>Cinema.Core</Name></ProjectReference><PackageReference Include="MSTest.TestFramework" Version="3.6.4"/><PackageReference Include="MSTest.TestAdapter" Version="3.6.4"/>
+ </ItemGroup>
+ <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

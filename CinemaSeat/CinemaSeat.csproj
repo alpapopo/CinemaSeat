@@ -1,0 +1,22 @@
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+ <PropertyGroup>
+   <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+   <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+   <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+   <LangVersion>7.3</LangVersion><OutputPath>bin\$(Configuration)\</OutputPath>
+   <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+   <ProjectGuid>{BBDC67F8-310B-4BEB-BDEB-F691A47104F1}</ProjectGuid><AssemblyName>CinemaSeat</AssemblyName><RootNamespace>CinemaSeat</RootNamespace>
+   <OutputType>WinExe</OutputType>
+   <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+ <ApplicationIcon>ticket.ico</ApplicationIcon><ProjectTypeGuids>{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids></PropertyGroup>
+ <ItemGroup>
+  <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="All"/>
+  <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Data"/><Reference Include="System.Xml"/>
+  <Compile Include="*.cs"/>
+  <ProjectReference Include="..\Cinema.Core\Cinema.Core.csproj"><Project>{BBDC67F8-310B-4BEB-BDEB-F691A47104F0}</Project><Name>Cinema.Core</Name></ProjectReference><Reference Include="PresentationFramework"/><Reference Include="PresentationCore"/><Reference Include="WindowsBase"/><Reference Include="System.Xaml"/>
+  <ApplicationDefinition Include="App.xaml"/><Page Include="MainWindow.xaml"/><Resource Include="ticket.ico"/>
+  <Content Include="ProductImages\*.png"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+ </ItemGroup>
+ <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
